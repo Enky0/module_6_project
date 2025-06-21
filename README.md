@@ -17,11 +17,6 @@ git clone https://github.com/Enky0/module_6_project.git
 ```
 ___
 #### Установите зависимости:
-
-pip:
-```
-pip install -r requirements.txt
-```
 poetry:
 ```
 poetry install
