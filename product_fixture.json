@@ -1,0 +1,41 @@
+[
+{
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+        "name": "Рубашка",
+        "description": "Рубашка белого цвета",
+        "image": "",
+        "category": 1,
+        "price": "1200.00",
+        "created_at": "2025-06-25T15:33:05.526Z",
+        "updated_at": "2025-06-25T15:33:05.526Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+        "name": "Гантель 1кг",
+        "description": "Материал: перья",
+        "image": "",
+        "category": 2,
+        "price": "100.00",
+        "created_at": "2025-06-25T15:35:19.082Z",
+        "updated_at": "2025-06-25T15:35:19.082Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+        "name": "Гантель 10кг",
+        "description": "Материал: сталь",
+        "image": "",
+        "category": 2,
+        "price": "1000.00",
+        "created_at": "2025-06-25T15:35:52.843Z",
+        "updated_at": "2025-06-25T15:35:52.843Z"
+    }
+}
+]
