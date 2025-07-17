@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}SkyBlog{% endblock %}
+{% block content %}
+<div>
+    {% for blogpost in blogposts %}
+    <p>
+        <a class="text-primary" href="{% url 'blogpost_detail' blogpost.id %}">
+            {{ blogpost.title }}
+        </a>
+    <p>{% if blogpost.preview %}
+        <img src="{{ blogpost.preview.url }}">
+        {% endif %}</p>
+    </p>
+    <p>{{ blogpost.content|truncatechars:25 }}</p>
+    {% endfor %}
+</div>
+{% endblock %}
