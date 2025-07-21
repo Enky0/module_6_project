@@ -1,0 +1,23 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}SkyBlog{% endblock %}
+{% block content %}
+<h1><p>{{ blogposts.title }}</p></h1>
+<p>{{ blogposts.content }}</p>
+<p>{% if blogposts.preview %}
+    <img src="{{ blogposts.preview.url }}">
+    {% endif %}</p>
+<p>{{ blogposts.created_at }}</p>
+<p>{{ blogposts.is_posted }}</p>
+<p>{{ blogposts.view_count }}</p>
+<p>
+    <a href="{% url 'blogpost_edit' pk=blogposts.id %}" class="text-primary">
+        Редактировать пост
+    </a>
+</p>
+<p>
+    <a href="{% url 'blogpost_delete' pk=blogposts.id %}" class="text-primary">
+        Удалить пост
+    </a>
+</p>
+{% endblock %}
