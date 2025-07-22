@@ -37,15 +37,21 @@ class ProductForm(forms.ModelForm):
     def clean_name(self):
         name = self.cleaned_data.get('name')
 
-        if name.lower() in CENSORED_WORDS:
-            raise ValidationError(f'Слово "{name}" запрещенно')
+        for word in CENSORED_WORDS:
+            if word in name.lower():
+                raise ValidationError(f'Слово "{name}" запрещенно')
 
         return name
 
     def clean_description(self):
         description = self.cleaned_data.get('description')
         description_word_list = description.split()
-        catched_not_allowed_words = [word for word in description_word_list if word.lower() in CENSORED_WORDS]
+        catched_not_allowed_words = []
+
+        for word in description_word_list:
+            for not_allowed_word in CENSORED_WORDS:
+                if not_allowed_word.lower() in word.lower():
+                    catched_not_allowed_words.append(not_allowed_word)
 
         if catched_not_allowed_words:
             raise ValidationError(f'В описании есть запрещенные слова: {catched_not_allowed_words}')
@@ -55,7 +61,7 @@ class ProductForm(forms.ModelForm):
     def clean_price(self):
         price = self.cleaned_data.get('price')
 
-        if price >= 0:
+        if price <= 0:
             raise ValidationError('Цена должна быть больше нуля')
 
         return price
