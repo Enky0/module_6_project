@@ -12,4 +12,13 @@
 <p>Цена: {{ product.price }}</p>
 <p>Товар создан: {{ product.created_at }}</p>
 <p>Товар обновлен: {{ product.updated_at }}</p>
+<p>
+    <a href="{% url 'product_edit' pk=product.id %}" class="text-primary">
+        Редактировать пост
+    </a>
+</p>
+<p>
+    <a href="{% url 'product_delete' pk=product.id %}" class="text-primary">
+        Удалить пост
+    </a>
 {% endblock %}
