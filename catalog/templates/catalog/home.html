@@ -20,8 +20,13 @@
                     <ul class="list-unstyled mt-3 mb-4 text-start m-3">
                         {{ product.description|truncatechars:100 }}
                     </ul>
+                    {% if user.is_authenticated %}
                     <a href="{% url 'product_detail' product.id %}"
                        class="btn btn-lg btn-block btn-outline-primary mt-auto">Купить</a>
+                    {% else %}
+                    <a href="{% url 'users:login' %}"
+                       class="btn btn-lg btn-block btn-outline-primary mt-auto">Купить</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
