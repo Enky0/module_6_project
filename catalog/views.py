@@ -1,6 +1,8 @@
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.views import View
 
 from catalog.forms import ProductForm
 from catalog.models import Product
@@ -14,6 +16,11 @@ class ProductCreateView(LoginRequiredMixin, CreateView):
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
     success_url = reverse_lazy('home')
+
+    def form_valid(self, form):
+        # Установка текущего пользователя как владельца
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
 
 
 class ProductDetailView(LoginRequiredMixin, DetailView):
@@ -37,10 +44,11 @@ class ProductUpdateView(LoginRequiredMixin, UpdateView):
         return reverse_lazy('product_detail', kwargs={'pk': self.object.pk})
 
 
-class ProductDeleteView(LoginRequiredMixin, DeleteView):
+class ProductDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = Product
     template_name = 'catalog/product_confirm_delete.html'
     success_url = reverse_lazy('home')
+    permission_required = 'catalog.delete_product'
 
 
 class ContactsView(TemplateView):
@@ -54,3 +62,15 @@ class ContactsView(TemplateView):
         print(f"Name: {name}, phone: {phone}, message: {message}")
 
         return HttpResponse(f"Спасибо, {name}! Ваши данные получены.")
+
+
+class ProductUnpublishView(PermissionRequiredMixin, View):
+    permission_required = 'catalog.can_unpublish_product'
+
+    def post(self, request, pk):
+        # request не используется, но без него кидает ошибку
+        product = get_object_or_404(Product, pk=pk)
+        product.is_published = False
+        product.save()
+
+        return redirect('product_detail', pk=product.pk)
