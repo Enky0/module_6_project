@@ -1,5 +1,7 @@
 from django.db import models
 
+from users.models import BaseUser
+
 
 # Create your models here.
 
@@ -24,6 +26,12 @@ class Product(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Цена')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
     updated_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата последнего изменения')
+    is_published = models.BooleanField(default=False, verbose_name='Опубликовано')
+    owner = models.ForeignKey(BaseUser,
+                              verbose_name='Владелец',
+                              on_delete=models.SET_NULL,
+                              null=True,
+                              blank=True)
 
     def __str__(self):
         return (f"Название продукта: {self.name}\n"
@@ -32,8 +40,12 @@ class Product(models.Model):
                 f"Категория продукта: {self.category}\n"
                 f"Цена продукта: {self.price}\n"
                 f"Товар добавлен: {self.created_at}\n"
-                f"Товар обновлен: {self.updated_at}")
+                f"Товар обновлен: {self.updated_at}"
+                f"Товар опубликован: {self.is_published}")
 
     class Meta:
         verbose_name = 'продукт'
         verbose_name_plural = 'продукты'
+        permissions = [
+            ('can_unpublish_product', 'Возможность снимать с публикации товары'),
+        ]
