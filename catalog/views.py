@@ -5,8 +5,10 @@ from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMix
 from django.views import View
 
 from catalog.forms import ProductForm
-from catalog.models import Product
+from catalog.models import Product, Category
 from django.views.generic import DetailView, ListView, TemplateView, CreateView, UpdateView, DeleteView
+
+from catalog.services import get_category_products_from_cache
 
 
 # Create your views here.
@@ -74,3 +76,22 @@ class ProductUnpublishView(PermissionRequiredMixin, View):
         product.save()
 
         return redirect('product_detail', pk=product.pk)
+
+
+class CategoryProductListView(ListView):
+    model = Product
+    template_name = 'catalog/category_products.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        pk = self.kwargs['pk']
+        return get_category_products_from_cache(pk)
+
+    def get_context_data(self, **kwargs):
+        pk = self.kwargs['pk']
+
+        context = super().get_context_data(**kwargs)
+        context['category'] = get_object_or_404(Category, id=pk)
+        context['categories'] = Category.objects.all()
+
+        return context
